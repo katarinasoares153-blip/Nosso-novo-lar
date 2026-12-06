@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#75815C">
+  <title>Nosso Novo Lar | Chá de Casa Nova</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <img src="assets/monograma.png" class="monograma" alt="Monograma da família">
+
+    <p class="subtitulo">CHÁ DE CASA NOVA</p>
+
+    <h1>Nosso Novo Lar</h1>
+
+    <p class="frase">
+      Um novo lar, novos sonhos e infinitas bênçãos.
+    </p>
+
+    <img src="assets/familia.png" class="familia" alt="Nossa família">
+
+    <h2>Katarina, Fernando e Chloe</h2>
+    <p>Cristina e Selene</p>
+
+    <div class="evento">
+      <p>06 de fevereiro de 2027</p>
+      <p>Às 16h</p>
+      <p>Haras Fernando Rafael</p>
+    </div>
+
+    <a href="#presentes" class="botao">
+      Ver lista de presentes
+    </a>
+  </header>
+
+  <main>
+    <section class="boas-vindas">
+      <h2>Sejam bem-vindos!</h2>
+      <p>
+        Estamos iniciando um novo capítulo da nossa
+        história e queremos compartilhar essa alegria
+        com pessoas especiais como você.
+      </p>
+      <p>
+        Preparamos uma lista de presentes para nos
+        ajudar a construir nosso novo lar.
+        Sua presença é o nosso maior presente!
+      </p>
+    </section>
+
+    <section id="presentes">
+      <h2>Lista de presentes</h2>
+      <p>Escolha um presente para o nosso novo lar.</p>
+
+      <div id="categorias" class="categorias"></div>
+
+      <div id="contador" aria-live="polite"></div>
+
+      <div id="lista-presentes" class="lista-presentes">
+        <p>Carregando presentes...</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal-reserva">
+    <button id="fechar-modal" type="button" aria-label="Fechar">
+      &times;
+    </button>
+
+    <h2>Reservar presente</h2>
+
+    <p id="presente-selecionado"></p>
+
+    <form id="form-reserva">
+      <label for="nome-convidado">Seu nome completo</label>
+
+      <input
+        type="text"
+        id="nome-convidado"
+        placeholder="Digite seu nome"
+        maxlength="120"
+        required
+      >
+
+      <div id="turnstile-container"></div>
+
+      <button type="submit" id="confirmar-reserva" class="botao">
+        Confirmar reserva
+      </button>
+
+      <p id="mensagem-reserva" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <footer>
+    <p>Com amor, nossa família.</p>
+    <p>Nosso Novo Lar &hearts; 2027</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
+</body>
+</html>
