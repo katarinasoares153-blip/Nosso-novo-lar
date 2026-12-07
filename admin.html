@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administração | Nosso Novo Lar</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    .login {
+      max-width: 420px;
+      margin: 50px auto;
+      padding: 30px;
+      background: var(--branco);
+      border: 4px double var(--dourado);
+      border-radius: 12px;
+    }
+
+    .login h1 {
+      font-size: 42px;
+      text-align: center;
+    }
+
+    .login .botao {
+      width: 100%;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 20px;
+      background: var(--oliva-escuro);
+      color: white;
+    }
+
+    .admin-header h2 {
+      color: white;
+      margin: 0;
+    }
+
+    .indicadores {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .indicador {
+      background: var(--branco);
+      border: 1px solid var(--dourado);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .indicador strong {
+      display: block;
+      font-size: 32px;
+      color: var(--oliva-escuro);
+    }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .filtros input,
+    .filtros select {
+      flex: 1;
+      min-width: 150px;
+      margin: 0;
+    }
+
+    select {
+      padding: 12px;
+      border: 1px solid var(--dourado);
+      border-radius: 6px;
+      background: white;
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    .tabela-container {
+      overflow-x: auto;
+      background: var(--branco);
+      border: 1px solid var(--dourado);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+    }
+
+    th, td {
+      padding: 14px;
+      border-bottom: 1px solid #E6DDC9;
+      text-align: left;
+    }
+
+    th {
+      background: var(--oliva-escuro);
+      color: white;
+    }
+
+    td button {
+      margin: 4px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .botao-cancelar {
+      background: #A65D55;
+    }
+
+    .botao-cancelar:hover {
+      background: #85453E;
+    }
+
+    @media (max-width: 600px) {
+      .indicadores {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .login {
+        margin: 30px 15px;
+      }
+
+      .indicador {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="area-login" class="login">
+
+    <p class="subtitulo" style="text-align:center">
+      ACESSO RESTRITO
+    </p>
+
+    <h1>Nosso Novo Lar</h1>
+
+    <p style="text-align:center">
+      Painel administrativo
+    </p>
+
+    <form id="form-login">
+
+      <label for="email">E-mail</label>
+
+      <input
+        type="email"
+        id="email"
+        autocomplete="username"
+        placeholder="Seu e-mail"
+        required
+      >
+
+      <label for="senha">Senha</label>
+
+      <input
+        type="password"
+        id="senha"
+        autocomplete="current-password"
+        placeholder="Sua senha"
+        required
+      >
+
+      <button
+        type="submit"
+        id="entrar"
+        class="botao"
+      >
+        Entrar
+      </button>
+
+      <p id="mensagem-login" aria-live="polite"></p>
+
+    </form>
+
+    <a href="index.html">
+      Voltar ao site
+    </a>
+
+  </section>
+
+  <section id="area-admin" hidden>
+
+    <header class="admin-header">
+
+      <div>
+        <h2>Nosso Novo Lar</h2>
+        <span>Painel administrativo</span>
+      </div>
+
+      <button id="sair" class="botao">
+        Sair
+      </button>
+
+    </header>
+
+    <main>
+
+      <h2>Olá, Katarina!</h2>
+
+      <p>
+        Acompanhe os presentes do nosso novo lar.
+      </p>
+
+      <div class="indicadores">
+
+        <div class="indicador">
+          <strong id="total">—</strong>
+          Total de presentes
+        </div>
+
+        <div class="indicador">
+          <strong id="disponiveis">—</strong>
+          Disponíveis
+        </div>
+
+        <div class="indicador">
+          <strong id="reservados">—</strong>
+          Reservados
+        </div>
+
+        <div class="indicador">
+          <strong id="recebidos">—</strong>
+          Recebidos
+        </div>
+
+      </div>
+
+      <h2>Gerenciar presentes</h2>
+
+      <div class="filtros">
+
+        <input
+          type="search"
+          id="busca"
+          placeholder="Buscar presente ou convidado"
+          aria-label="Buscar presente ou convidado"
+        >
+
+        <select id="filtro-categoria"
+          aria-label="Categoria">
+          <option value="Todos">
+            Todas as categorias
+          </option>
+        </select>
+
+        <select id="filtro-status"
+          aria-label="Status">
+          <option value="Todos">Todos os status</option>
+          <option value="Disponível">Disponíveis</option>
+          <option value="Reservado">Reservados</option>
+          <option value="Recebido">Recebidos</option>
+        </select>
+
+        <button
+          id="atualizar"
+          class="botao"
+        >
+          Atualizar
+        </button>
+
+        <button
+          id="exportar"
+          class="botao"
+        >
+          Exportar lista
+        </button>
+
+      </div>
+
+      <p id="mensagem-admin" aria-live="polite"></p>
+
+      <div class="tabela-container">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Presente</th>
+              <th>Categoria</th>
+              <th>Convidado</th>
+              <th>Data da reserva</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+
+          <tbody id="tabela-presentes"></tbody>
+
+        </table>
+
+      </div>
+
+    </main>
+
+    <footer>
+      Nosso Novo Lar &hearts; 2027
+    </footer>
+
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>
